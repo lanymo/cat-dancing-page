@@ -1,0 +1,215 @@
+/* 기본 앱 스타일 */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  font-size: 3rem;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1rem;
+  animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+.app-header p {
+  font-size: 1.2rem;
+  color: #f0f0f0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+@keyframes titleGlow {
+  from {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+  to {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* 반응형 디자인 - 모바일 */
+@media (max-width: 768px) {
+  .app {
+    padding: 10px;
+  }
+
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .app-header p {
+    font-size: 1rem;
+  }
+
+  .dancing-cat-container {
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+
+  .cat-image {
+    width: 150px !important;
+    height: 150px !important;
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .control-btn {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    width: 100%;
+  }
+
+  .dance-info {
+    font-size: 1rem;
+    padding: 8px 16px;
+    text-align: center;
+  }
+
+  .click-hint {
+    font-size: 0.7rem;
+    bottom: -25px;
+  }
+}
+
+/* 반응형 디자인 - 태블릿 */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .app-header h1 {
+    font-size: 2.5rem;
+  }
+
+  .cat-image {
+    width: 180px !important;
+    height: 180px !important;
+  }
+
+  .dancing-cat-container {
+    gap: 1.8rem;
+  }
+
+  .control-btn {
+    padding: 11px 18px;
+    font-size: 0.95rem;
+  }
+}
+
+/* 반응형 디자인 - 대형 화면 */
+@media (min-width: 1400px) {
+  .app-header h1 {
+    font-size: 3.5rem;
+  }
+
+  .app-header p {
+    font-size: 1.3rem;
+  }
+
+  .cat-image {
+    width: 250px !important;
+    height: 250px !important;
+  }
+
+  .dancing-cat-container {
+    gap: 2.5rem;
+  }
+
+  .control-btn {
+    padding: 14px 24px;
+    font-size: 1.1rem;
+  }
+
+  .dance-info {
+    font-size: 1.2rem;
+    padding: 12px 24px;
+  }
+}
+
+/* 터치 디바이스 최적화 */
+@media (pointer: coarse) {
+  .control-btn {
+    min-height: 48px;
+    touch-action: manipulation;
+  }
+
+  .cat-wrapper {
+    touch-action: manipulation;
+  }
+}
+
+/* 다크 모드 선호도 감지 */
+@media (prefers-color-scheme: dark) {
+  .dance-info {
+    background: rgba(45, 45, 45, 0.9);
+    color: #f0f0f0;
+  }
+
+  .click-hint {
+    background: rgba(45, 45, 45, 0.9);
+    color: #f0f0f0;
+  }
+}
+
+/* 애니메이션 감소 선호도 감지 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .app-header h1 {
+    animation: none !important;
+  }
+}
+
+/* 가로 방향 모바일 최적화 */
+@media (max-height: 600px) and (orientation: landscape) {
+  .app {
+    flex-direction: row;
+    padding: 10px 20px;
+  }
+
+  .app-header {
+    margin-bottom: 0;
+    margin-right: 2rem;
+    text-align: left;
+  }
+
+  .app-header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .app-header p {
+    font-size: 0.9rem;
+  }
+
+  .dancing-cat-container {
+    gap: 1rem;
+  }
+
+  .cat-image {
+    width: 120px !important;
+    height: 120px !important;
+  }
+}

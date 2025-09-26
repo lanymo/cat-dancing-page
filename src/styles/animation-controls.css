@@ -1,0 +1,255 @@
+.animation-controls {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.main-controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.control-btn {
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  flex: 1;
+}
+
+.control-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn.secondary {
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+}
+
+.control-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.dance-selector {
+  margin-bottom: 2rem;
+}
+
+.dance-selector h3 {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.dance-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+}
+
+.dance-btn {
+  background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 15px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.dance-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.dance-btn.active {
+  background: linear-gradient(135deg, #fd79a8, #e84393);
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(232, 67, 147, 0.4);
+}
+
+.dance-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.speed-control {
+  margin-bottom: 1.5rem;
+}
+
+.speed-control h3 {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.speed-slider-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.speed-label {
+  font-size: 0.9rem;
+  color: #666;
+  min-width: 30px;
+  text-align: center;
+}
+
+.speed-slider {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: #ddd;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.speed-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.speed-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.speed-value {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.current-status {
+  background: rgba(240, 240, 240, 0.8);
+  border-radius: 15px;
+  padding: 1rem;
+}
+
+.status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.status-item:last-child {
+  margin-bottom: 0;
+}
+
+.status-label {
+  font-weight: 600;
+  color: #555;
+}
+
+.status-value {
+  font-weight: 500;
+}
+
+.status-value.animating {
+  color: #00b894;
+}
+
+.status-value.stopped {
+  color: #e17055;
+}
+
+/* 모바일 반응형 */
+@media (max-width: 768px) {
+  .animation-controls {
+    padding: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .main-controls {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .dance-buttons {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .dance-btn {
+    padding: 12px 16px;
+    font-size: 1rem;
+  }
+
+  .speed-slider-container {
+    gap: 0.5rem;
+  }
+
+  .speed-label {
+    font-size: 0.8rem;
+    min-width: 25px;
+  }
+
+  .status-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+}
+
+/* 다크 모드 */
+@media (prefers-color-scheme: dark) {
+  .animation-controls {
+    background: rgba(45, 45, 45, 0.95);
+    color: #f0f0f0;
+  }
+
+  .dance-selector h3,
+  .speed-control h3 {
+    color: #f0f0f0;
+  }
+
+  .status-label {
+    color: #ccc;
+  }
+
+  .current-status {
+    background: rgba(60, 60, 60, 0.8);
+  }
+
+  .speed-value {
+    color: #ccc;
+  }
+
+  .speed-label {
+    color: #aaa;
+  }
+}
